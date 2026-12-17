@@ -4,6 +4,10 @@ Two integer oscillators give the same sign **864 times**. On the next tick one r
 
 ## A page turn in a waltz
 
+[Read the score (PDF)](perplexity-waltz.pdf) · [Download the MuseScore original](perplexity-waltz.mscz)
+
+The PDF shows open G dobro tab above standard notation. The editable score opens with the tab visible.
+
 Imagine a page turner listening to you play *Perplexity Waltz* on dobro. At the end of bar 24 you can go back to bar 1 or skip ahead to bar 25. Every sixteenth note the page turner gets one bit. Did you pick a note?
 
 ![The two routes through Perplexity Waltz have identical attacks for six bars and the next downbeat. On the upbeat only the second route has a new attack.](waltz.svg)
