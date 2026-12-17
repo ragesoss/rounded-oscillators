@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<meta name="description" content="Follow Perplexity Waltz on dobro, compare three performances and try a one-bit prediction puzzle about two rounded oscillators.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f1">
+<title>How long can two rounded oscillators agree? · Sage Ross</title>
+<link rel="stylesheet" href="web/style.css">
+<header class="mast">
+  <a class="brand" href="#top"><svg viewBox="0 0 50 30" width="45" height="30" aria-hidden="true"><path d="M1 15 Q7 -9 14 15 T27 15 T40 15 L46 25" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="46" cy="25" r="3.5" fill="#be4d28"/></svg>Sage Ross</a>
+  <nav><a href="#music">Listen</a><a href="#play">Try it</a><a href="#question">The question</a><a href="#proof" class="proofs">Notes ↗</a></nav>
+</header>
+<main id="top">
+  <div class="hero">
+    <div>
+      <div class="label">Music &amp; mathematics</div>
+      <h1>How long can two rounded oscillators <em>agree?</em></h1>
+    </div>
+    <figure>
+      <svg id="traces" role="img" viewBox="0 0 360 172" aria-label="Two oscillators give the same twelve signs, then fall on opposite sides of zero."></svg>
+      <figcaption>12 matching signs. What comes next?</figcaption>
+    </figure>
+  </div>
+  <section id="music">
+    <h2>Which page do you want?</h2>
+    <p>I’m playing dobro. You’re turning pages for me. At the end of bar 24 I can go
+    back to the top of page one or carry on down page two. <strong>How soon can you
+    tell from my picking?</strong></p>
+    <div class="player" id="player">
+      <div class="track">
+        <div class="title"><button id="go" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12L6 21Z"/></svg></button><div><h3>Perplexity Waltz</h3><div class="by" id="credit">Sage Ross on dobro · Strum Machine backing</div></div></div>
+        <div class="toggle" role="group" aria-label="Playback version">
+          <button id="demo" aria-pressed="true">My recording</button>
+          <button id="ud" aria-pressed="false">UD solo</button>
+          <button id="band" aria-pressed="false">UD + band</button>
+        </div>
+      </div>
+      <div class="status"><span id="position">First pass · Bar 1</span><span id="chord" hidden></span><span id="sheet">Page 1 / 2</span></div>
+      <div id="view">
+        <div id="line">
+          <img id="page1" src="web/page-1.svg" alt="First page of Perplexity Waltz, open G dobro tab and standard notation">
+          <img id="page2" src="web/page-2.svg" alt="Second page of Perplexity Waltz, open G dobro tab and standard notation" hidden>
+          <div id="bar"></div><div id="cursor"></div>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="start" aria-label="Back to the beginning" title="Back to the beginning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h2.5v16H4zM20 4L7 12l13 8z"/></svg></button>
+        <div id="seek"><svg id="wave" preserveAspectRatio="none" viewBox="0 0 900 100" aria-hidden="true"></svg>
+          <input id="time" type="range" min="0" max="144.196" step=".01" value="0" aria-label="Seek through the performance">
+        </div>
+        <span id="clock">0:00 / 2:24</span>
+        <button id="rate" aria-label="Playback speed, 1 times" title="Change playback speed">1×</button>
+      </div>
+      <div class="jumps"><span>Jump to</span><button data-bar="23">First repeat</button><button data-bar="47">Last time</button><button data-bar="29">Into bar 7</button><button data-bar="53">Into bar 31</button></div>
+      <div id="error" role="status"></div>
+      <audio id="recorded" src="web/demo.mp3" preload="metadata"></audio>
+      <audio id="rendered" src="web/ud.mp3" preload="metadata"></audio>
+      <audio id="backed" src="web/band.mp3" preload="metadata"></audio>
+    </div>
+    <div class="files"><a href="perplexity-waltz.pdf" download>Full score ↓</a><a href="perplexity-waltz.mscz" download>MuseScore ↓</a></div>
+    <div class="prose">
+      <p>Try <strong>First repeat</strong>, then <strong>Last time</strong>. I move back
+      one fret from E♭ to D. Wherever I go next, you hear the same G, D and B.
+      On either page I start at fret five, then pick two open strings.</p>
+      <p>Let’s give you one bit every sixteenth note. <em>Did I pick anything just then?</em>
+      Ignore the backing band and the way I stretch the ending. Switch to the
+      <strong>UD solo</strong> to hear just the written notes, played on the Ugly Duckling
+      String Band’s sampled dobro at a steady 75 beats a minute.</p>
+      <p>Now try <strong>UD + band</strong>. The dobro plays exactly the same notes.
+      The upright bass, guitar and mandolin follow the chords above the tab.
+      In bar 24, count <em>one and two and three and</em>. Can you hear the band
+      move from E♭ to D on the <em>and</em> of two?</p>
+      <img class="strip" src="waltz.svg" alt="Six bars of identical attacks after the repeat, then two more matching sixteenths. The ending alone has a new attack on the and of one.">
+      <p>Try <strong>Into bar 7</strong> and <strong>Into bar 31</strong>. Listen for the third string
+      at fret eight. Count <em>one and</em>. In bar 7, I let the note ring. In bar 31,
+      on the <em>and</em>, I pick B♭ on the fourth string.</p>
+      <p>Six bars of twelve sixteenths, then two more sixteenths. The first
+      <strong>74 answers</strong> agree. At the written tempo you’ve waited
+      <strong>14.8 seconds</strong> to find out which page I wanted.</p>
+      <p>I could have settled it at once with a nod. You’ve had 74 bits.
+      A nod tells you whether to turn the page.
+      A pick tells you I’ve played a note.</p>
+    </div>
+  </section>
+  <section id="play">
+    <div class="label">An experiment in one bit</div>
+    <h2>What comes after four pluses?</h2>
+    <p>Let’s give you a player whose every move you can calculate. Start with
+    two integers. Multiply the second by 1½, round down, then subtract the
+    first. Slide along one place and do it again.</p>
+    <p>I’ll keep the numbers between −4 and 4 forever. You only get to see a
+    plus for zero or above and a minus for anything below zero. Here are
+    the first twelve signs.</p>
+    <div class="lab">
+      <div class="label" id="caption">Ticks 0–11</div>
+      <div class="bits" aria-label="Four pluses, four minuses, four pluses, then an unknown sign">++++ <span>−−−−</span> ++++ <b>?</b></div>
+      <div class="ask">Can you call the next sign?</div>
+      <div id="answers"><button data-guess="+">+ Plus</button><button data-guess="-">− Minus</button><button data-guess="?">Can’t tell yet</button></div>
+      <p id="answer" role="status"></p>
+      <div id="rows" hidden></div>
+      <div class="actions"><button id="peek">Show the numbers</button><button id="again" hidden>Start again</button></div>
+    </div>
+    <div class="prose">
+      <h3>What if you had 852 more clues?</h3>
+      <p>Allow the numbers to go as far as 128 in either direction. Start at
+      (73, 108). After 426 ticks you’re back at that pair. After 852 ticks
+      you’re back again. You’ve seen the same 426 signs twice.</p>
+      <p>There’s another oscillator, starting at (68, 104), that takes 652
+      ticks to come round. It’s matched every sign of those two passes.
+      Look what the two lights do next.</p>
+      <div class="replay">
+        <div class="label">Ticks 852–863 <span>864</span></div>
+        <div><small>(68, 104)</small><code>++++ −−−− ++++</code><strong>−</strong></div>
+        <div><small>(73, 108)</small><code>++++ −−−− ++++</code><strong>+</strong></div>
+      </div>
+      <p>There’s our little twelve-sign puzzle again. This time you’ve got
+      852 earlier answers to help you, and you still can’t call the next one.
+      At tick 864 one oscillator reads −2 and the other +1.</p>
+    </div>
+  </section>
+  <section id="question">
+    <div class="label">The question</div>
+    <h2>How long do you have to watch?</h2>
+    <div class="prose">
+      <p>Pick a positive integer <i>R</i>. Keep every starting pair of integers for
+      which the rule below keeps every value between −<i>R</i> and <i>R</i>, inclusive.</p>
+      <div class="formula"><i>x</i><sub>n+2</sub> = ⌊ 3<i>x</i><sub>n+1</sub> / 2 ⌋ − <i>x</i><sub>n</sub></div>
+      <p>Let <i>D</i>(<i>R</i>) be the largest number of initial signs that two such
+      starts can share <strong>and still disagree later</strong>. We can set aside
+      pairs with identical futures. Knowing which one we have would never
+      change a prediction.</p>
+      <blockquote>Does <i>D</i>(<i>R</i>) / <i>R</i>² tend to zero as <i>R</i> grows?</blockquote>
+      <p>The box has (2<i>R</i> + 1)² starting pairs before we discard the ones that
+      escape. Can we always predict the whole future with a number of signs
+      that grows strictly more slowly than the area of the box?</p>
+      <p>The shortest window that always works is <i>D</i>(<i>R</i>) + 1 signs.
+      That’s thirteen signs at radius 4 and 865 at radius 128.</p>
+      <p>Now rewire the light to come on when the number is <em>odd</em>.
+      Sixteen ticks identify the exact starting pair. There are 33,420
+      possibilities. Even if you could choose the questions yourself, fifteen
+      answers could distinguish only 32,768.</p>
+      <p>A counterexample would give us pairs that agree for at least
+      <i>cR</i>² ticks for some fixed <i>c</i> &gt; 0 and arbitrarily large radii,
+      then eventually disagree. I’d welcome a proof either way or a
+      reference. I don’t know whether the question has appeared before.</p>
+      <div class="files"><a href="#proof" class="proofs">Read the mathematical notes ↗</a>
+      <a href="check.py" download>Python checks ↓</a></div>
+    </div>
+  </section>
+  <section class="prose">
+    <h2>Where this came from</h2>
+    <p>In the Ugly Duckling String Band we can transcribe a passage, play
+    the transcription back and transcribe it again. Suppose the same notes
+    keep coming back. Could something we left off the page still change
+    what we get on the next pass?</p>
+    <p><a href="https://github.com/Protonk/landfall/blob/main/OPEN-QUESTIONS.md#what-can-alice-forget-about-a-computation-and-still-answer-for-it-later">Landfall asks what Alice can forget about a computation and still answer for it later.</a>
+    Here someone else has already chosen what she gets to keep. How much
+    can she make up for by watching longer?</p>
+  </section>
+  <details id="proof"><summary>Mathematical notes</summary>
+    <article><!-- NOTES -->
+<h1 id="what-a-finite-history-determines">What a finite history
+determines</h1>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">⌊</mo><mn>3</mn><mi>b</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">f(b)=\lfloor 3b/2\rfloor</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(a,b)=(b,f(b)-a)</annotation></semantics></math>.
+Given
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(b,c)</annotation></semantics></math>
+we recover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a=f(b)-c</annotation></semantics></math>.
+A forward orbit confined to a finite box must repeat, and invertibility
+takes that repeat back to the start. The following arguments concern
+only these cycles. They require no global periodicity assumption.</p>
+<h2 id="who-is-still-in-the-running">Who is still in the running?</h2>
+<p>With twelve signs in hand, how do we know we found all three rows of
+the <a href="#play">little puzzle</a>?
+Try keeping every start that could have given those answers. Read one
+more sign and see which guesses you can cross out.</p>
+<p>Run this beside <a href="check.py">check.py</a>. The last column is
+the <strong>next number</strong>, the one you haven’t been shown.</p>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from check import cycles, sign, step, windows
+
+def candidates(radius, start, ticks):
+    a, b = start
+    target = 0
+    for _ in range(ticks):
+        target = 2 * target + sign(a)
+        a, b = step(a, b)
+
+    for xs in cycles(radius):
+        p = len(xs)
+        for i, word in enumerate(windows(xs, ticks, sign)):
+            if word == target:
+                yield (xs[i], xs[(i+1) % p]), p, xs[(i+ticks) % p]
+
+for r, pair, k in [(4, (0, 1), 12), (128, (68, 104), 864)]:
+    print(&quot;radius&quot;, r, &quot;after&quot;, k, &quot;signs&quot;)
+    for start, period, next_value in sorted(candidates(r, pair, k)):
+        print(start, period, next_value)
+PY</code></pre>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">Radius</th>
+<th style="text-align: right;">Signs seen</th>
+<th style="text-align: right;">Possible start</th>
+<th style="text-align: right;">Period of the pair</th>
+<th style="text-align: right;">Next number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">(0, 1)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">−1</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">(1, 3)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">−2</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">(2, 3)</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">864</td>
+<td style="text-align: right;">(68, 104)</td>
+<td style="text-align: right;">652</td>
+<td style="text-align: right;">−2</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">864</td>
+<td style="text-align: right;">(73, 108)</td>
+<td style="text-align: right;">426</td>
+<td style="text-align: right;">+1</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">864</td>
+<td style="text-align: right;">(83, 123)</td>
+<td style="text-align: right;">426</td>
+<td style="text-align: right;">+1</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">864</td>
+<td style="text-align: right;">(84, 124)</td>
+<td style="text-align: right;">426</td>
+<td style="text-align: right;">+2</td>
+</tr>
+</tbody>
+</table>
+<p>At radius 128, suppose the next sign is <code>+</code>. Three starts
+survive. Can two of them ever disagree about a sign? You already have
+more than a full period of each, and all three periods are 426. Their
+common first 426 signs repeat forever.</p>
+<p>Change 864 to 865 in the code. Which start did we use to choose the
+observed signs? Try changing it to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>73</mn><mo>,</mo><mn>108</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(73,108)</annotation></semantics></math>
+too.</p>
+<p>This checks one history at a time. To certify the
+<strong>worst</strong> case we need to know when we can stop checking
+all the others.</p>
+<h2 id="exact-counts">Exact counts</h2>
+<p>Run <code>python3 check.py</code> for the seven original radii.
+Include 4 with <code>python3 check.py 3 4 8 16 32 64 128 256</code>.</p>
+<p>Each starting phase is a separate start.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+counts distinct infinite sign sequences, with the initial phase fixed.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+counts matching signs <strong>before</strong> the first difference, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D+1</annotation></semantics></math>
+signs suffice for prediction.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+is the minimum number of parity readings that identify every start.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>
+is the largest energy range on a single cycle, defined below.</p>
+<table>
+<thead>
+<tr>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math></th>
+<th style="text-align: right;">Starts</th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></th>
+<th
+style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">532</td>
+<td style="text-align: right;">332</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">98</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">2027</td>
+<td style="text-align: right;">1246</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">283</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">8417</td>
+<td style="text-align: right;">3792</td>
+<td style="text-align: right;">377</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1309</td>
+</tr>
+<tr>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">33420</td>
+<td style="text-align: right;">16824</td>
+<td style="text-align: right;">864</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">4240</td>
+</tr>
+<tr>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">133753</td>
+<td style="text-align: right;">73950</td>
+<td style="text-align: right;">1490</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18690</td>
+</tr>
+</tbody>
+</table>
+<p>At radius 4 there are 36 starts and 28 sign sequences. Eight starting
+phases of one cycle are indistinguishable from the corresponding phases
+of another. Look at the first two rows of the puzzle again. Even a
+perfect prediction rule must leave those pairs together.</p>
+<h2 id="how-can-the-search-stop">How can the search stop?</h2>
+<p>Suppose you have sorted the starts into piles by their first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+signs. Try one more sign. If every pile stays intact, each observed word
+has a unique next sign. Append it, drop the oldest sign and look up the
+new word. This works because the successor of every confined start is
+itself a confined start. You can keep going indefinitely.</p>
+<p>For example, at radius 4 the numbers of piles at lengths 12, 13 and
+14 are <strong>26, 28, 28</strong>. So thirteen signs suffice, and
+twelve don’t. An unchanged count is enough because two piles that
+differed on an earlier sign can never merge as we extend the prefix.</p>
+<p>More formally, partition the starts by their first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+signs. A
+length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(k+1)</annotation></semantics></math>
+word consists of the first sign and the
+length-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+word of the successor. If one refinement makes no split, the same is
+true at the next step and hence forever. Both signs occur already at
+length one, at the fixed points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1,-1)</annotation></semantics></math>.
+Every step through length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D+1</annotation></semantics></math>
+adds a class, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>≤</mo><mi>K</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">D\le K-2</annotation></semantics></math>.</p>
+<p><a href="check.py">The script</a> deletes immediate exits and then
+their predecessors until only cycles remain. It reads a cyclic window
+from every phase, storing each word as an integer. Words with a common
+prefix form a contiguous block in sorted order. For two distinct words
+of width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>,
+the matching prefix has length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>
+minus the bit length of their XOR.</p>
+<p>For signs, the script doubles the window width until dropping the
+last bit merges no distinct words. This tests <strong>two consecutive
+lengths</strong> regardless of the doubling. The partition argument now
+certifies that the count and longest finite agreement are exact.</p>
+<h2 id="where-does-the-half-go">Where does the half go?</h2>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+is even, the floor in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(b)</annotation></semantics></math>
+does nothing. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+is odd, it removes exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>,
+even when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+is negative. The parity bit tells us the whole rounding error.</p>
+<p>Take the two starts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,3)</annotation></semantics></math>
+from the puzzle. Their signs agree forever, but parity separates them on
+the first tick. Here is why a short run of parity bits works for
+<strong>every</strong> pair.</p>
+<p>Choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>&gt;</mo><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2^m&gt;2R</annotation></semantics></math>.
+If two starts agree in parity for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">2m</annotation></semantics></math>
+ticks, the differences
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>n</mi></msub><mo>=</mo><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><msub><mi>y</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">d_n=x_n-y_n</annotation></semantics></math>
+between the two trajectories are even for those ticks. The rounding
+errors cancel, so at interior ticks</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mi>d</mi><mi>n</mi></msub><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>d</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>d</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+3d_n=2(d_{n-1}+d_{n+1}).
+</annotation></semantics></math></p>
+<p>If the differences on an interval are divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>j</mi></msup><annotation encoding="application/x-tex">2^j</annotation></semantics></math>,
+those in its interior are divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{j+1}</annotation></semantics></math>
+since 3 is odd. Trim both ends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math>
+times. The central two differences are divisible by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>m</mi></msup><annotation encoding="application/x-tex">2^m</annotation></semantics></math>
+and have magnitude at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math>.
+They vanish. Invert the map to recover the initial pair.</p>
+<p>This gives a sufficient window of 18 at radius 128. Sorting the
+parity words of that length gives the exact minimum of 16. The starts
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>128</mn><mo>,</mo><mi>−</mi><mn>105</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-128,-105)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>54</mn><mo>,</mo><mn>75</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(54,75)</annotation></semantics></math>
+produce <code>0100000010110010</code> and
+<code>0100000010110011</code>.</p>
+<h2 id="how-far-can-one-orbit-wander">How far can one orbit wander?</h2>
+<p>There’s a useful intermediate question. <strong>Can one cycle visit a
+fixed fraction of an arbitrarily large box?</strong></p>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(R)</annotation></semantics></math>
+be the longest period of a confined pair. Keep just the two cycles that
+witness
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D(R)</annotation></semantics></math>,
+including all their phases. The same pile argument works on this smaller
+set. It has both signs because the two histories eventually split. There
+are at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2L(R)</annotation></semantics></math>
+starts in it, so</p>
+<p>$ D(R)+22L(R). $</p>
+<p>A counterexample would therefore require a cycle occupying a positive
+fraction of the box along some sequence of radii. A long cycle alone
+needn’t give a long agreement. Its different phases might be easy to
+tell apart.</p>
+<p>Can we trap each cycle in a thin ring? The unrounded recurrence
+preserves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>a</mi><mi>b</mi><mo>+</mo><mn>4</mn><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4a^2-6ab+4b^2</annotation></semantics></math>.
+Rounding nudges us off that ellipse. Shift the centre to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(-1/2,-1/2)</annotation></semantics></math>,
+halfway across the boundary between negative and nonnegative integers in
+each coordinate. This makes the two possible nudges equal in size.</p>
+<p>Define</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>4</mn><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>6</mn><mi>a</mi><mi>b</mi><mo>+</mo><mn>4</mn><msup><mi>b</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mi>C</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><munder><mi mathvariant="normal">max</mi><mi>C</mi></munder><mi>E</mi><mo>−</mo><munder><mi mathvariant="normal">min</mi><mi>C</mi></munder><mi>E</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+E(a,b)=4a^2-6ab+4b^2+a+b,\qquad
+W(R)=\max_C\left(\max_C E-\min_C E\right),
+</annotation></semantics></math></p>
+<p>where the outer maximum ranges over individual confined cycles. Two
+useful bounds are</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mfrac><mi>π</mi><msqrt><mn>7</mn></msqrt></mfrac><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><munder><mi mathvariant="normal">limsup</mi><mrow><mi>R</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><mi>D</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><msup><mi>R</mi><mn>2</mn></msup></mfrac><mo>≤</mo><mfrac><mrow><mi>π</mi><msqrt><mn>7</mn></msqrt></mrow><mn>8</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+D(R)\le \frac{\pi}{\sqrt7}W(R)+O(R),
+\qquad
+\limsup_{R\to\infty}\frac{D(R)}{R^2}\le\frac{\pi\sqrt7}{8}.
+</annotation></semantics></math></p>
+<p><strong>Why count the mirror images?</strong> Take two cycles
+witnessing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+and include their reflections under
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>−</mo><mi>a</mi><mo>,</mo><mi>−</mi><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J(a,b)=(-1-a,-1-b)</annotation></semantics></math>.
+Call this union
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>.
+Some reflected points may lie outside the original box. The identity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>2</mn><mo>−</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">f(-1-b)=-2-f(b)</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>J</mi><mo>=</mo><mi>J</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">TJ=JT</annotation></semantics></math>.
+Reflection preserves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+and complements every sign bit, even at zero. The reflected points need
+no new ring. For every nonempty prefix that splits, its bitwise
+complement is a different prefix that also splits. Starting with two
+classes, we get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2(D+1)\le |U|</annotation></semantics></math>.</p>
+<p><strong>Count points in rings.</strong> Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mi>a</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">A=a+1/2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mi>b</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">B=b+1/2</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>+</mo><mi>i</mi><msqrt><mn>7</mn></msqrt><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\lambda=(3+i\sqrt7)/4</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>−</mo><mi>λ</mi><mi>A</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">z=2(B-\lambda A)</annotation></semantics></math>.
+Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mo>=</mo><mi>E</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|z|^2=E+1/2</annotation></semantics></math>
+and the absolute area scale is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mn>7</mn></msqrt><annotation encoding="application/x-tex">\sqrt7</annotation></semantics></math>.
+A ring
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u\le |z|\le v</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v=O(R)</annotation></semantics></math>
+contains at most</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>π</mi><msqrt><mn>7</mn></msqrt></mfrac><mo stretchy="false" form="prefix">(</mo><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
+\frac{\pi}{\sqrt7}(v^2-u^2)+O(R)
+</annotation></semantics></math></p>
+<p>lattice points. Indeed, unit squares centred on these points have
+disjoint interiors and change the radius by at most a constant. Two
+rings suffice to cover
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>,
+each with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><msup><mi>u</mi><mn>2</mn></msup><mo>≤</mo><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">v^2-u^2\le W(R)</annotation></semantics></math>.
+Dividing their total count by two proves the first bound.</p>
+<p><strong>Fit all the points in one disc.</strong> A step sends
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>λ</mi><mo accent="true">‾</mo></mover><mi>z</mi><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>b</mi></msup><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\bar\lambda z+(-1)^b/2</annotation></semantics></math>.
+The rotation angle is irrational in turns since otherwise
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>+</mo><mover><mi>λ</mi><mo accent="true">‾</mo></mover><mo>=</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda+\bar\lambda=3/2</annotation></semantics></math>
+would be a rational algebraic integer. For any fixed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>&lt;</mo><mi>π</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\delta&lt;\pi/2</annotation></semantics></math>,
+density of the rotation and compactness give a finite
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N(\delta)</annotation></semantics></math>
+such that some one of the first
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N+1</annotation></semantics></math>
+ideal rotations of any point comes within angle
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+of the imaginary axis. The error after
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+steps is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">j/2</annotation></semantics></math>.
+Every point in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">Im</mi><mo>&#8289;</mo></mrow><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><msqrt><mn>7</mn></msqrt><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">|\operatorname{Im} z|\le (\sqrt7/2)(R+1/2)</annotation></semantics></math>.
+Consequently</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">cos</mi><mo>&#8289;</mo></mrow><mi>δ</mi><mo>≤</mo><mo stretchy="false" form="prefix">(</mo><msqrt><mn>7</mn></msqrt><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>δ</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|z|\cos\delta\le (\sqrt7/2)(R+1/2)+N(\delta)/2.
+</annotation></semantics></math></p>
+<p>Count this disc once, use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><mi>U</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2(D+1)\le |U|</annotation></semantics></math>,
+let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math>
+tend to infinity and then let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+tend to zero. This proves the second bound. The exponent is still
+two.</p>
+<h3 id="what-still-needs-proving">What still needs proving</h3>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">c=f(b)-a</annotation></semantics></math>,
+subtraction gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>E</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">[</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>+</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mn>6</mn><mi>b</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>b</mi></msup><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+E(b,c)-E(a,b)=(c-a)[4(c+a)-6b+1]=(-1)^b(c-a).
+</annotation></semantics></math></p>
+<p>These increments sum to zero over a full cycle. Can their sum over
+<strong>any part</strong> of a confined cycle be bounded uniformly by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">o(R^2)</annotation></semantics></math>?
+That would give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>R</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W(R)=o(R^2)</annotation></semantics></math>
+and settle the question. A large excursion by itself would leave the
+sign question open.</p>
+<h2 id="related-work">Related work</h2>
+<ul>
+<li><a
+href="https://webspace.maths.qmul.ac.uk/f.vivaldi/research/DiscretizedRotations.pdf#page=7">Vivaldi,
+<em>The arithmetic of discretized rotations</em>, equation 15 and
+Theorem 1</a> describes residue words by lattice cosets, crediting Bosio
+and Vivaldi. With denominator two, this is parity coding up to the
+choice of coordinate and starting tick.</li>
+<li><a
+href="https://webspace.maths.qmul.ac.uk/f.vivaldi/research/DiscreteResonances.pdf#page=6">Vivaldi,
+<em>Discrete Resonances</em>, Conjecture 1</a> asks for global
+periodicity. <a href="https://arxiv.org/pdf/1206.3868#page=2">Akiyama
+and Pethő, Theorem 1</a> gives infinitely many periodic orbits. At their
+parameter
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-3/2</annotation></semantics></math>,
+negate both coordinates to obtain our map. Our nonnegative sign then
+corresponds to their first coordinate being nonpositive. Neither
+statement gives the sign prediction horizon.</li>
+<li><a
+href="https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md">Landfall,
+<em>What a Return Remembers</em></a> studies how much information must
+survive to answer later questions. Here we prescribe which bit is
+retained at every tick. <a
+href="https://github.com/Protonk/toromi/blob/d057c9b6ae80e2086d0f9bee5a69ebe109687915/formal/Toromi/Continuation.lean#L15-L31">Toromi’s
+descent criterion</a> captures why an exact update becomes possible once
+equal summaries give equal future summaries.</li>
+</ul>
+<!-- END NOTES --></article>
+  </details>
+</main>
+<footer><span><i>Perplexity Waltz</i> © 2026 Sage Ross. <a href="https://creativecommons.org/licenses/by/4.0/">Score and attack diagram · CC BY 4.0</a></span>
+<span><a href="https://github.com/ragesoss/rounded-oscillators">GitHub</a> · <a href="LICENSE" download>Code · GPL-3.0-or-later</a></span></footer>
+<script src="web/score.js"></script>
+<script src="web/levels.js"></script>
+<script src="web/player.js"></script>
+</html>
